@@ -1,4 +1,4 @@
-# Explained: Semantic Cache for an E-Commerce FAQ Bot
+# Semantic Cache for an E-Commerce FAQ Bot
 
 > **One-line summary:** Instead of paying an LLM to answer the same customer question written in 10 different ways, this project remembers past answers by **meaning** (using vector similarity), adds safety checks so opposite or private questions never get wrong answers, and cuts LLM calls by **46%** with **0 false hits**.
 
