@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>{{ page_title }}</title>
+  <meta name="description" content="{{ page_description }}">
+  <link rel="icon" type="image/svg+xml" href="/static/favicon.svg">
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <a class="logo" href="/#home" data-r="home">ZonMart</a>
+      <button id="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+      <nav id="nav" aria-label="Main">
+        <a href="/#home" data-r="home" class="{{ 'active' if active_nav == 'home' else '' }}">Home</a>
+        <a href="/#console" data-r="console">Live Console</a>
+        <a href="/#architecture" data-r="architecture" class="{{ 'active' if active_nav == 'arch' else '' }}">Architecture</a>
+        <a href="/#benchmarks" data-r="benchmarks">Benchmarks</a>
+        <a href="/#inspector" data-r="inspector">Cache Inspector</a>
+        <a href="/#about" data-r="about">About</a>
+        <a href="/login" class="{{ 'active' if active_nav == 'login' else '' }}">{{ 'Account' if current_user else 'Sign In' }}</a>
+        {% if current_user and current_user.role == 'admin' %}
+        <a href="/admin" class="{{ 'active' if active_nav == 'admin' else '' }}">Admin</a>
+        {% endif %}
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <a href="/#console">Live Console</a>
+      <a href="/#architecture">Architecture</a>
+      <a href="/#benchmarks">Benchmarks</a>
+      <a href="/#inspector">Cache Inspector</a>
+      <a href="/#about">About</a>
+      <a href="/login">Sign In</a>
+      <a href="tel:+910000000000">+91-000-000-0000</a>
+      <a href="mailto:demo-support@zonmart.example">demo-support@zonmart.example</a>
+      <a href="https://github.com/SachinSingh201/RAGPROJECTS" rel="noopener" target="_blank">GitHub</a>
+      <div class="mt-8">&copy; 2026 ZonMart demo. Fictional store, sample data only.</div>
+    </div>
+  </footer>
+  <script src="/static/app.js" defer></script>
+</body>
+</html>

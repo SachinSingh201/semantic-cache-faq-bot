@@ -1,0 +1,265 @@
+[
+  {
+    "topic_id": "kb_return_policy",
+    "category": "returns",
+    "keywords": ["return policy", "send something back", "return stuff", "tell me about returns", "days to return", "return window"],
+    "canonical_questions": [
+      "What is your return policy?",
+      "How many days do I have to return an item?",
+      "How many days do I get to send something back?",
+      "Can I return stuff I bought from you?",
+      "Tell me about returns."
+    ],
+    "answer": "Most fashion and lifestyle items can be returned within 14 days of delivery, while eligible electronics have a 7-day return or replacement window if unused and in original packaging with tags/accessories intact."
+  },
+  {
+    "topic_id": "kb_return_after_window",
+    "category": "returns",
+    "keywords": ["after the return window", "window has closed", "window closed", "expired return", "late return", "past return window"],
+    "canonical_questions": [
+      "Can I return a product after the return window has closed?"
+    ],
+    "answer": "Once the 7-day or 14-day return window has closed, standard returns are not eligible. However, if an electronic item develops a defect later, you can claim manufacturer warranty using your ZonMart GST invoice, or contact support for exceptional courier-delay reviews."
+  },
+  {
+    "topic_id": "kb_refund_timing",
+    "category": "refunds",
+    "keywords": ["refund", "money back", "refund processing", "how long do refunds", "refund kab milega"],
+    "canonical_questions": [
+      "How long does it take to get my refund after returning something?",
+      "How long do refunds take?",
+      "When will I get my money back?",
+      "Refund processing time?"
+    ],
+    "answer": "Refunds are processed within 24 hours of pickup quality check: UPI and store wallet refunds arrive within 24 to 48 hours, while credit/debit card and net banking refunds take 3 to 5 business days."
+  },
+  {
+    "topic_id": "kb_non_returnable",
+    "category": "returns",
+    "keywords": ["can't be returned", "cannot be returned", "non-returnable", "not returnable", "items that cant"],
+    "canonical_questions": [
+      "Are there any items that can't be returned?",
+      "What items can't be returned?"
+    ],
+    "answer": "Personal hygiene products, innerwear, opened cosmetics/skincare, perishable groceries, and digital software or gift card codes are non-returnable unless delivered damaged, expired, or wrong."
+  },
+  {
+    "topic_id": "kb_return_shipping",
+    "category": "returns",
+    "keywords": ["return shipping", "pay for return", "return pickup fee", "pickup charge"],
+    "canonical_questions": [
+      "Do I have to pay for return shipping?"
+    ],
+    "answer": "No—return pickup is completely free for all eligible items across serviceable pin codes, and no return shipping fee is deducted from your refund."
+  },
+  {
+    "topic_id": "kb_return_gift",
+    "category": "returns",
+    "keywords": ["return a gift", "sender knowing", "gift receipt", "gift return"],
+    "canonical_questions": [
+      "How do I return a gift without the sender knowing?"
+    ],
+    "answer": "Select 'Return a Gift' in Help or scan the gift receipt barcode from the box. Your refund is issued discreetly as ZonMart Pay store credit to your account without notifying the gift sender."
+  },
+  {
+    "topic_id": "kb_standard_delivery",
+    "category": "shipping",
+    "keywords": ["standard delivery", "how long does delivery", "delivery take", "shipping time"],
+    "canonical_questions": [
+      "How long does standard delivery take?"
+    ],
+    "answer": "Standard delivery takes 2 to 4 business days in metro cities and 4 to 7 business days in non-metro and remote locations."
+  },
+  {
+    "topic_id": "kb_express_delivery",
+    "category": "shipping",
+    "keywords": ["same-day", "next-day", "same day", "next day", "express delivery"],
+    "canonical_questions": [
+      "Do you offer same-day or next-day delivery?"
+    ],
+    "answer": "Yes, same-day and next-day express delivery are available on eligible items in select metro pin codes for Rs 99 (free with no minimum order for Prime members) when ordered before 2 PM."
+  },
+  {
+    "topic_id": "kb_shipping_charges",
+    "category": "shipping",
+    "keywords": ["shipping charges", "under the free shipping", "below free shipping", "delivery fee"],
+    "canonical_questions": [
+      "What are the shipping charges for orders under the free shipping limit?"
+    ],
+    "answer": "Orders below Rs 499 incur a flat Rs 49 standard shipping fee for non-Prime accounts. Standard delivery becomes free on orders of Rs 499 or above."
+  },
+  {
+    "topic_id": "kb_po_box_remote",
+    "category": "shipping",
+    "keywords": ["po box", "po boxes", "remote area", "remote areas", "rural delivery"],
+    "canonical_questions": [
+      "Do you deliver to PO boxes or remote areas?"
+    ],
+    "answer": "We deliver to 24,000+ residential and office pin codes including remote areas (4–7 business days), but we do not ship to P.O. Boxes because couriers require a physical street address and recipient verification."
+  },
+  {
+    "topic_id": "kb_lost_package",
+    "category": "shipping",
+    "keywords": ["package is lost", "marked delivered", "didn't receive", "did not receive", "missing parcel"],
+    "canonical_questions": [
+      "What happens if my package is lost or marked delivered but I didn't receive it?"
+    ],
+    "answer": "Check with neighbors or building security first, then wait 24 hours in case the courier scanned early. If still missing after 24 hours, report 'Package Not Received' in My Orders for an investigation and full refund or free replacement within 72 hours."
+  },
+  {
+    "topic_id": "kb_change_address",
+    "category": "orders",
+    "keywords": ["change my delivery address", "update delivery address", "edit shipping address"],
+    "canonical_questions": [
+      "Can I change my delivery address after placing an order?"
+    ],
+    "answer": "You can edit the delivery address from Order Details before the item enters Packing status. Once shipped, the address cannot be changed—you may cancel or refuse delivery and reorder to the new address."
+  },
+  {
+    "topic_id": "kb_cancel_order",
+    "category": "cancellation",
+    "keywords": ["cancel an order", "cancel my order", "cancel what i just bought", "cancel a purchase", "stop my order"],
+    "canonical_questions": [
+      "How do I cancel an order?",
+      "I want to cancel what I just bought.",
+      "Steps to cancel a purchase?",
+      "Can I stop my order from being processed?"
+    ],
+    "answer": "Go to My Orders, select the order you want to stop, and click Cancel Item before it reaches Shipped status for an instant full refund."
+  },
+  {
+    "topic_id": "kb_cancel_after_shipped",
+    "category": "cancellation",
+    "keywords": ["cancel after it has shipped", "after shipped", "already shipped"],
+    "canonical_questions": [
+      "Can I cancel an order after it has shipped?"
+    ],
+    "answer": "Once an order is marked Shipped, it cannot be cancelled online. Simply refuse doorstep delivery when the courier arrives and it will return to our warehouse for an automatic full refund."
+  },
+  {
+    "topic_id": "kb_modify_order",
+    "category": "orders",
+    "keywords": ["modify the items", "edit items", "change items in my order", "add item to order"],
+    "canonical_questions": [
+      "Can I modify the items in my order after placing it?"
+    ],
+    "answer": "Individual items, quantities, or sizes cannot be edited after an order is confirmed. If it hasn't shipped yet, cancel the order in My Orders and place a fresh order with the updated items."
+  },
+  {
+    "topic_id": "kb_damaged_defective",
+    "category": "warranty",
+    "keywords": ["damaged", "defective", "broken item"],
+    "canonical_questions": [
+      "What do I do if I receive a damaged or defective product?"
+    ],
+    "answer": "Open My Orders within 48 hours of delivery, choose Return or Replace, and upload two clear photos of the defect and outer shipping label to schedule a free doorstep pickup."
+  },
+  {
+    "topic_id": "kb_warranty_how",
+    "category": "warranty",
+    "keywords": ["product warranty work", "how does warranty", "warranty coverage"],
+    "canonical_questions": [
+      "How does the product warranty work?"
+    ],
+    "answer": "Eligible electronics include a 1-year standard manufacturer warranty starting on your ZonMart invoice date, covering manufacturing defects (excluding physical or liquid damage)."
+  },
+  {
+    "topic_id": "kb_warranty_who",
+    "category": "warranty",
+    "keywords": ["who handles warranty", "you or the manufacturer", "claim warranty"],
+    "canonical_questions": [
+      "Who handles warranty claims, you or the manufacturer?"
+    ],
+    "answer": "During the initial 7-day return window, ZonMart handles replacements directly. After 7 days, warranty repairs and replacements are handled by the brand's authorized service center using your downloadable ZonMart GST invoice."
+  },
+  {
+    "topic_id": "kb_wrong_item",
+    "category": "warranty",
+    "keywords": ["wrong item", "incorrect product", "different item received"],
+    "canonical_questions": [
+      "What if I receive the wrong item?"
+    ],
+    "answer": "Select 'Wrong Item Received' in My Orders within 48 hours, upload a photo of the received product and box barcode, and we will arrange a free pickup and priority replacement or full refund."
+  },
+  {
+    "topic_id": "kb_prime_benefits",
+    "category": "membership",
+    "keywords": ["prime-style membership", "prime benefits", "plus membership", "membership benefits"],
+    "canonical_questions": [
+      "What benefits come with a Prime-style membership?"
+    ],
+    "answer": "Prime/Plus membership (Rs 499/year) includes free unlimited one-day and same-day delivery with no minimum cart value, early access to seasonal sales, and priority customer support."
+  },
+  {
+    "topic_id": "kb_cancel_membership",
+    "category": "membership",
+    "keywords": ["cancel my membership", "membership refund", "end membership", "cancel prime"],
+    "canonical_questions": [
+      "How do I cancel my membership and get a refund?"
+    ],
+    "answer": "Go to Account Settings -> Membership -> End Membership. Annual memberships cancelled within 3 days with zero Prime shipping or digital usage receive a full refund; otherwise benefits continue until the billing cycle ends."
+  },
+  {
+    "topic_id": "kb_reset_password",
+    "category": "account",
+    "keywords": ["reset my password", "forgot password", "change password"],
+    "canonical_questions": [
+      "How do I reset my password?"
+    ],
+    "answer": "Click 'Forgot Password' on the sign-in page, verify the 6-digit OTP sent to your registered email or mobile number, and set a new password."
+  },
+  {
+    "topic_id": "kb_delete_account",
+    "category": "account",
+    "keywords": ["delete my account", "personal data", "erase account"],
+    "canonical_questions": [
+      "How do I delete my account and personal data?"
+    ],
+    "answer": "Open Account Settings -> Privacy -> Delete Account. Deletion completes after a 15-day grace period once all active orders, returns, and pending refunds are settled."
+  },
+  {
+    "topic_id": "kb_third_party_returns",
+    "category": "seller",
+    "keywords": ["third-party sellers", "third party seller", "marketplace seller return"],
+    "canonical_questions": [
+      "Are products sold by third-party sellers covered by the same return policy?"
+    ],
+    "answer": "Yes—all third-party marketplace orders follow ZonMart's standard 7-day/14-day return policy and are additionally protected by our A-to-Z Guarantee if a seller fails to respond within 48 hours."
+  },
+  {
+    "topic_id": "kb_report_counterfeit",
+    "category": "seller",
+    "keywords": ["counterfeit", "fake product", "report fake"],
+    "canonical_questions": [
+      "How do I report a counterfeit or fake product?"
+    ],
+    "answer": "Click 'Report This Listing' on the product page or file an A-to-Z Guarantee claim under 'Item Not Authentic' with photos; counterfeit listings are investigated immediately for full refund and seller suspension."
+  },
+  {
+    "topic_id": "kb_become_seller",
+    "category": "seller",
+    "keywords": ["become a seller", "sell on", "seller registration"],
+    "canonical_questions": [
+      "How can I become a seller on your platform?"
+    ],
+    "answer": "Visit the ZonMart Seller Central onboarding page, submit your GSTIN, PAN, bank account details, and brand authorization (for gated brands), and list inventory under Fulfilled by ZonMart (FBZ) or self-ship."
+  },
+  {
+    "topic_id": "kb_privacy_protect",
+    "category": "privacy",
+    "keywords": ["protect my personal data", "use and protect", "data security", "encryption"],
+    "canonical_questions": [
+      "How do you use and protect my personal data?"
+    ],
+    "answer": "We use personal data strictly to process orders, payments, and fraud checks, protected with TLS encryption in transit, salted PBKDF2/keyed hashing for credentials, and strict role-based internal access controls."
+  },
+  {
+    "topic_id": "kb_privacy_share",
+    "category": "privacy",
+    "keywords": ["share my information", "third parties", "sell my data"],
+    "canonical_questions": [
+      "Do you share my information with third parties?"
+    ],
+    "answer": "We never sell your personal data. Necessary shipping details are shared only with authorized courier partners and payment processors to fulfill your order or comply with legal obligations."
+  }
+]

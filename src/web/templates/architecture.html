@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block content %}
+<section>
+  <h1>Architecture</h1>
+  <p>Every question passes through the same pipeline in <code>src/bot.py</code>. For the full interactive view with Live Console, Benchmarks, and Cache Inspector, open <a href="/#architecture">Home</a>.</p>
+  <ol class="plain">
+    <li><b>PII Guard:</b> Rejects shared cache read/write when order IDs (<code>ORD-98421</code>), emails, phone numbers, or account numbers appear.</li>
+    <li><b>Multilingual Embedding:</b> Encodes query with <code>paraphrase-multilingual-MiniLM-L12-v2</code> (384-d normalized vectors).</li>
+    <li><b>FAISS Lookup:</b> Searches top-1 nearest cached question via <code>IndexFlatIP</code>.</li>
+    <li><b>TTL, Negation &amp; Topic Guards:</b> Blocks expired entries (&gt; 7 days), asymmetric negation flips, and near-miss topic collisions.</li>
+  </ol>
+</section>
+{% endblock %}

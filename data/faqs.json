@@ -1,0 +1,182 @@
+[
+  {
+    "faq_id": "faq_01",
+    "category": "refunds",
+    "question": "Refund kab milega after return pickup?",
+    "answer": "Refunds are processed within 24 hours of pickup quality check and credited to your original payment method in 3 to 5 business days (24 to 48 hours for UPI)."
+  },
+  {
+    "faq_id": "faq_02",
+    "category": "returns",
+    "question": "What is the return window for electronics and fashion items?",
+    "answer": "Fashion and lifestyle items can be returned within 14 days of delivery, while eligible electronics have a 7-day replacement or return window if unused and in original packaging."
+  },
+  {
+    "faq_id": "faq_03",
+    "category": "cancellation",
+    "question": "Can I cancel my order before it is shipped?",
+    "answer": "Yes, you can cancel any order directly from the Orders page before it reaches the Shipped status for an instant full refund."
+  },
+  {
+    "faq_id": "faq_04",
+    "category": "payments",
+    "question": "COD available hai kya aur extra charge lagta hai?",
+    "answer": "Cash on Delivery (COD) is available on orders between Rs 199 and Rs 15,000 for eligible pin codes, with a flat Rs 29 handling fee."
+  },
+  {
+    "faq_id": "faq_05",
+    "category": "shipping",
+    "question": "How much does standard shipping cost and when is delivery free?",
+    "answer": "Standard delivery costs Rs 49 on orders below Rs 499 and is completely free on all orders of Rs 499 or above."
+  },
+  {
+    "faq_id": "faq_06",
+    "category": "shipping",
+    "question": "Delivery kitne din mein hoti hai across India?",
+    "answer": "Standard delivery takes 2 to 4 business days in metro cities and 4 to 7 business days in non-metro and remote locations."
+  },
+  {
+    "faq_id": "faq_07",
+    "category": "shipping",
+    "question": "How can I track my shipped order?",
+    "answer": "Open My Orders, select your item, and tap Track Package to view live courier updates and the expected delivery date."
+  },
+  {
+    "faq_id": "faq_08",
+    "category": "returns",
+    "question": "What should I do if I receive a damaged or wrong item?",
+    "answer": "Go to My Orders within 48 hours of delivery, select Return or Replace, upload two clear photos of the item and box label, and a free pickup will be scheduled."
+  },
+  {
+    "faq_id": "faq_09",
+    "category": "payments",
+    "question": "What payment methods do you accept at checkout?",
+    "answer": "We accept UPI (GPay, PhonePe, Paytm), credit and debit cards (Visa, Mastercard, RuPay), net banking, store wallet balance, and Cash on Delivery."
+  },
+  {
+    "faq_id": "faq_10",
+    "category": "payments",
+    "question": "Do you offer No-Cost EMI on credit cards?",
+    "answer": "Yes, No-Cost EMI for 3 and 6 months is available on orders above Rs 3,000 using major partner bank credit cards."
+  },
+  {
+    "faq_id": "faq_11",
+    "category": "refunds",
+    "question": "COD order ka refund paisa wapas kaise milta hai?",
+    "answer": "For Cash on Delivery returns, refunds are transferred either to your verified UPI ID / bank account within 2 to 4 business days or instantly to your store wallet."
+  },
+  {
+    "faq_id": "faq_12",
+    "category": "invoices",
+    "question": "How do I download the GST tax invoice for my order?",
+    "answer": "Once your order is marked Delivered, open the order details page and click Download Invoice to get the PDF GST tax invoice."
+  },
+  {
+    "faq_id": "faq_13",
+    "category": "orders",
+    "question": "Can I change my delivery address after placing an order?",
+    "answer": "You can update the delivery address from Order Details only before the package is packed; once shipped, the address cannot be modified."
+  },
+  {
+    "faq_id": "faq_14",
+    "category": "orders",
+    "question": "Can I combine two separate orders into one shipment?",
+    "answer": "Separate orders cannot be merged after placement because each order is assigned an independent warehouse fulfillment ID."
+  },
+  {
+    "faq_id": "faq_15",
+    "category": "coupons",
+    "question": "Why is my promo code not applying at checkout?",
+    "answer": "Promo codes fail if the minimum cart value is not met, the coupon has expired, or the items in your cart are already under a flash-sale exclusion."
+  },
+  {
+    "faq_id": "faq_16",
+    "category": "warranty",
+    "question": "How do I claim manufacturer warranty on electronics?",
+    "answer": "Download your order invoice from My Orders and visit an authorized brand service center or submit a claim on the brand portal using the product serial number."
+  },
+  {
+    "faq_id": "faq_17",
+    "category": "shipping",
+    "question": "What happens if I miss the delivery attempt?",
+    "answer": "Our courier partner makes up to three delivery attempts over consecutive business days before returning the parcel to the warehouse."
+  },
+  {
+    "faq_id": "faq_18",
+    "category": "returns",
+    "question": "Are innerwear, cosmetics, and opened software returnable?",
+    "answer": "No, personal hygiene items, innerwear, opened cosmetics, and digital software codes are non-returnable unless delivered damaged or defective."
+  },
+  {
+    "faq_id": "faq_19",
+    "category": "returns",
+    "question": "Size exchange ho sakta hai kya instead of refund?",
+    "answer": "Yes, free size exchanges are supported for apparel and footwear within 14 days of delivery, subject to stock availability."
+  },
+  {
+    "faq_id": "faq_20",
+    "category": "wallet",
+    "question": "Do store wallet credits expire?",
+    "answer": "Promotional cashback credits expire after 90 days, while refund credits added to your store wallet never expire."
+  },
+  {
+    "faq_id": "faq_21",
+    "category": "shipping",
+    "question": "Do you deliver internationally outside India?",
+    "answer": "Currently we ship only within India across 24,000+ pin codes and do not support international shipping."
+  },
+  {
+    "faq_id": "faq_22",
+    "category": "shipping",
+    "question": "Express next-day delivery available hai kya?",
+    "answer": "Express next-day delivery is available in select metro pin codes for an additional Rs 99 fee (free for Plus members) when ordered before 2 PM."
+  },
+  {
+    "faq_id": "faq_23",
+    "category": "payments",
+    "question": "UPI payment fail ho gaya par paise kat gaye, kya karu?",
+    "answer": "Failed UPI debits are automatically reversed by your bank within 24 to 72 hours; if not reversed after 3 business days, share the UTR number with support."
+  },
+  {
+    "faq_id": "faq_24",
+    "category": "account",
+    "question": "How can I delete my shopping account and personal data?",
+    "answer": "Go to Account Settings -> Privacy -> Delete Account. Deletion completes after a 15-day grace period provided no active orders or returns are open."
+  },
+  {
+    "faq_id": "faq_25",
+    "category": "gift_cards",
+    "question": "Gift card code checkout par apply kaise karein?",
+    "answer": "Enter your 16-digit gift card code and PIN under the Gift Card section on the checkout payment screen to apply its balance."
+  },
+  {
+    "faq_id": "faq_26",
+    "category": "packaging",
+    "question": "Do you offer gift wrapping and custom gift notes?",
+    "answer": "Yes, gift wrapping with a printed message card can be added on the cart page for Rs 39 per item."
+  },
+  {
+    "faq_id": "faq_27",
+    "category": "membership",
+    "question": "Plus membership ke kya benefits aur price hai?",
+    "answer": "Plus members receive free express shipping with no minimum order, early access to seasonal sales, and priority customer support for Rs 499 per year."
+  },
+  {
+    "faq_id": "faq_28",
+    "category": "support",
+    "question": "What are your customer support hours and contact channels?",
+    "answer": "Live chat support is available daily from 8 AM to 11 PM IST, and email tickets are answered within 12 hours."
+  },
+  {
+    "faq_id": "faq_29",
+    "category": "returns",
+    "question": "Return pickup ka koi charge lagta hai kya?",
+    "answer": "Return pickup is completely free for all eligible items; no return shipping fee is deducted from your refund."
+  },
+  {
+    "faq_id": "faq_30",
+    "category": "payments",
+    "question": "Why is my order status showing payment pending?",
+    "answer": "Orders stay in Payment Pending status when bank authorization times out; if confirmation does not arrive within 30 minutes, the order auto-cancels without charge."
+  }
+]

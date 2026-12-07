@@ -1,0 +1,212 @@
+{
+  "embedding_model": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+  "llm_provider": "ollama:qwen3:8b",
+  "baseline_avg_llm_latency_ms": 6724.9,
+  "avg_embed_latency_ms": 10.37,
+  "recommended_threshold": 0.85,
+  "recommended_summary": {
+    "threshold": 0.85,
+    "negation_guard": true,
+    "total_questions": 100,
+    "hits": 46,
+    "true_hits": 46,
+    "false_hits": 0,
+    "misses": 54,
+    "hit_rate_pct": 46.0,
+    "in_scope_recall_pct": 76.7,
+    "llm_call_reduction_pct": 46.0,
+    "avg_latency_ms": 3641.9,
+    "avg_cache_hit_latency_ms": 10.39
+  },
+  "guarded_sweep": [
+    {
+      "threshold": 0.75,
+      "negation_guard": true,
+      "total_questions": 100,
+      "hits": 54,
+      "true_hits": 53,
+      "false_hits": 1,
+      "misses": 46,
+      "hit_rate_pct": 54.0,
+      "in_scope_recall_pct": 88.3,
+      "llm_call_reduction_pct": 54.0,
+      "avg_latency_ms": 3103.9,
+      "avg_cache_hit_latency_ms": 10.39
+    },
+    {
+      "threshold": 0.8,
+      "negation_guard": true,
+      "total_questions": 100,
+      "hits": 48,
+      "true_hits": 47,
+      "false_hits": 1,
+      "misses": 52,
+      "hit_rate_pct": 48.0,
+      "in_scope_recall_pct": 78.3,
+      "llm_call_reduction_pct": 48.0,
+      "avg_latency_ms": 3507.4,
+      "avg_cache_hit_latency_ms": 10.39
+    },
+    {
+      "threshold": 0.85,
+      "negation_guard": true,
+      "total_questions": 100,
+      "hits": 46,
+      "true_hits": 46,
+      "false_hits": 0,
+      "misses": 54,
+      "hit_rate_pct": 46.0,
+      "in_scope_recall_pct": 76.7,
+      "llm_call_reduction_pct": 46.0,
+      "avg_latency_ms": 3641.9,
+      "avg_cache_hit_latency_ms": 10.39
+    },
+    {
+      "threshold": 0.9,
+      "negation_guard": true,
+      "total_questions": 100,
+      "hits": 36,
+      "true_hits": 36,
+      "false_hits": 0,
+      "misses": 64,
+      "hit_rate_pct": 36.0,
+      "in_scope_recall_pct": 60.0,
+      "llm_call_reduction_pct": 36.0,
+      "avg_latency_ms": 4314.4,
+      "avg_cache_hit_latency_ms": 10.39
+    },
+    {
+      "threshold": 0.95,
+      "negation_guard": true,
+      "total_questions": 100,
+      "hits": 22,
+      "true_hits": 22,
+      "false_hits": 0,
+      "misses": 78,
+      "hit_rate_pct": 22.0,
+      "in_scope_recall_pct": 36.7,
+      "llm_call_reduction_pct": 22.0,
+      "avg_latency_ms": 5255.8,
+      "avg_cache_hit_latency_ms": 10.39
+    }
+  ],
+  "unguarded_sweep": [
+    {
+      "threshold": 0.75,
+      "negation_guard": false,
+      "total_questions": 100,
+      "hits": 60,
+      "true_hits": 53,
+      "false_hits": 7,
+      "misses": 40,
+      "hit_rate_pct": 60.0,
+      "in_scope_recall_pct": 88.3,
+      "llm_call_reduction_pct": 60.0,
+      "avg_latency_ms": 2700.4,
+      "avg_cache_hit_latency_ms": 10.39
+    },
+    {
+      "threshold": 0.8,
+      "negation_guard": false,
+      "total_questions": 100,
+      "hits": 53,
+      "true_hits": 47,
+      "false_hits": 6,
+      "misses": 47,
+      "hit_rate_pct": 53.0,
+      "in_scope_recall_pct": 78.3,
+      "llm_call_reduction_pct": 53.0,
+      "avg_latency_ms": 3171.1,
+      "avg_cache_hit_latency_ms": 10.38
+    },
+    {
+      "threshold": 0.85,
+      "negation_guard": false,
+      "total_questions": 100,
+      "hits": 51,
+      "true_hits": 46,
+      "false_hits": 5,
+      "misses": 49,
+      "hit_rate_pct": 51.0,
+      "in_scope_recall_pct": 76.7,
+      "llm_call_reduction_pct": 51.0,
+      "avg_latency_ms": 3305.6,
+      "avg_cache_hit_latency_ms": 10.38
+    },
+    {
+      "threshold": 0.9,
+      "negation_guard": false,
+      "total_questions": 100,
+      "hits": 39,
+      "true_hits": 36,
+      "false_hits": 3,
+      "misses": 61,
+      "hit_rate_pct": 39.0,
+      "in_scope_recall_pct": 60.0,
+      "llm_call_reduction_pct": 39.0,
+      "avg_latency_ms": 4112.6,
+      "avg_cache_hit_latency_ms": 10.38
+    },
+    {
+      "threshold": 0.95,
+      "negation_guard": false,
+      "total_questions": 100,
+      "hits": 22,
+      "true_hits": 22,
+      "false_hits": 0,
+      "misses": 78,
+      "hit_rate_pct": 22.0,
+      "in_scope_recall_pct": 36.7,
+      "llm_call_reduction_pct": 22.0,
+      "avg_latency_ms": 5255.8,
+      "avg_cache_hit_latency_ms": 10.38
+    }
+  ],
+  "negation_guard_caught_at_recommended": [
+    {
+      "id": "q_061",
+      "query": "Refund nahi milega after return pickup?",
+      "matched_faq_id": "faq_01",
+      "matched_faq_question": "Refund kab milega after return pickup?",
+      "similarity": 0.8728,
+      "expected_faq_id": "none",
+      "reason": "negation_mismatch(query=['nahi'], cached=[])"
+    },
+    {
+      "id": "q_062",
+      "query": "Do not cancel my order before it is shipped",
+      "matched_faq_id": "faq_03",
+      "matched_faq_question": "Can I cancel my order before it is shipped?",
+      "similarity": 0.9302,
+      "expected_faq_id": "none",
+      "reason": "negation_mismatch(query=['not'], cached=[])"
+    },
+    {
+      "id": "q_063",
+      "query": "Do not delete my shopping account and personal data",
+      "matched_faq_id": "faq_24",
+      "matched_faq_question": "How can I delete my shopping account and personal data?",
+      "similarity": 0.8938,
+      "expected_faq_id": "none",
+      "reason": "negation_mismatch(query=['not'], cached=[])"
+    },
+    {
+      "id": "q_064",
+      "query": "Please do not change my delivery address after placing an order",
+      "matched_faq_id": "faq_13",
+      "matched_faq_question": "Can I change my delivery address after placing an order?",
+      "similarity": 0.9113,
+      "expected_faq_id": "none",
+      "reason": "negation_mismatch(query=['not'], cached=[])"
+    },
+    {
+      "id": "q_067",
+      "query": "Do not combine two separate orders into one shipment",
+      "matched_faq_id": "faq_14",
+      "matched_faq_question": "Can I combine two separate orders into one shipment?",
+      "similarity": 0.9188,
+      "expected_faq_id": "none",
+      "reason": "negation_mismatch(query=['not'], cached=[])"
+    }
+  ]
+}

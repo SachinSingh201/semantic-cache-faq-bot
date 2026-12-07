@@ -1,0 +1,30 @@
+{
+  "ORD-98421": {
+    "customer": "Aarav Mehta",
+    "item": "ZonBasics Wireless Mouse",
+    "amount_inr": 899,
+    "status": "Return Picked Up",
+    "refund_status": "UPI refund initiated; expected credit within 24 to 48 hours."
+  },
+  "ORD-ZM-77201": {
+    "customer": "Aarav Mehta",
+    "item": "ZonBasics USB-C Hub",
+    "amount_inr": 1299,
+    "status": "Delivered",
+    "refund_status": "Eligible for 7-day replacement or return."
+  },
+  "ORD-ZM-77202": {
+    "customer": "Aarav Mehta",
+    "item": "Cotton Crew T-Shirt",
+    "amount_inr": 599,
+    "status": "In Transit",
+    "refund_status": "Can still be cancelled before delivery or refused at doorstep."
+  },
+  "ORD-55210": {
+    "customer": "Priya Nair",
+    "item": "EchoWave Wireless Earbuds",
+    "amount_inr": 3499,
+    "status": "Refund Credited",
+    "refund_status": "Rs 3,499 credited to HDFC ending 3712."
+  }
+}

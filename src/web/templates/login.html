@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block content %}
+<section>
+  <h1>Sign In</h1>
+  <p>Sign in as a demo ZonMart customer or enter administrator credentials to manage query telemetry.</p>
+  <p id="login-alert" role="status"></p>
+
+  {% if current_user %}
+    <p>Signed in as <strong>{{ current_user.display_name }}</strong> (<code>{{ current_user.email }}</code>, role: <code>{{ current_user.role }}</code>).</p>
+    <p>
+      {% if current_user.role == 'admin' %}
+      <a class="btnlink" href="/admin">Open Admin Console</a>
+      {% endif %}
+      <button id="logout-btn" type="button" class="act btn-outline">Sign Out</button>
+    </p>
+  {% else %}
+    <form id="login-form" class="stack-form">
+      <div>
+        <label for="login-email">Email</label>
+        <input id="login-email" class="field-input" type="email" name="email" required autocomplete="username" placeholder="customer@zonmart.example">
+      </div>
+      <div>
+        <label for="login-password">Password</label>
+        <input id="login-password" class="field-input" type="password" name="password" required autocomplete="current-password">
+      </div>
+      <div>
+        <button class="act" type="submit">Sign In</button>
+        <button type="button" class="act btn-outline demo-fill" data-email="customer@zonmart.example" data-pass="customer-demo-pass">Fill Customer Demo</button>
+      </div>
+    </form>
+  {% endif %}
+</section>
+{% endblock %}

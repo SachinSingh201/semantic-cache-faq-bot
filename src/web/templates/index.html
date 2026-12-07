@@ -1,0 +1,204 @@
+{% extends "base.html" %}
+{% block content %}
+<section id="v-home">
+  <h1>A semantic cache for a support chatbot</h1>
+  <p>ZonMart is a fictional online store used as the example for this project. Its help bot answers questions about payments, returns, cancellations, warranties, and delivery. A language model writes each answer once. If someone later asks the same thing in different words, the saved answer is returned instead, which is faster and uses zero model tokens.</p>
+  <p>All policies and order numbers on this site are made up for the demo, and the semantic cache starts empty (0 entries) so you can watch hits build up as you ask questions.</p>
+  <p><a class="btnlink" href="#console">Open the Live Console</a></p>
+
+  <h2>How it works</h2>
+  <ol class="plain">
+    <li>The question is checked for order IDs or personal identifiers (<code>ORD-98421</code>), which bypass shared caching.</li>
+    <li>The question is turned into a 384-dimensional normalized embedding using <code>paraphrase-multilingual-MiniLM-L12-v2</code>.</li>
+    <li>A FAISS <code>IndexFlatIP</code> index finds the most similar earlier question by cosine similarity.</li>
+    <li>If the similarity reaches the threshold (0.85) and the TTL, negation, and topic guards pass, the saved answer is returned.</li>
+    <li>Otherwise the LLM answers (using ZonMart policy references when relevant), and the new question and answer are saved.</li>
+  </ol>
+
+  <h2>Strategies used</h2>
+  <ul class="plain">
+    <li><b>Similarity threshold.</b> Set to <code>0.85</code> after testing values from <code>0.75</code> to <code>0.95</code> on 100 labelled queries. Lower values hit more often but let wrong matches through.</li>
+    <li><b>Negation check.</b> "Can I return this?" and "Can't I return this?" are close in vector space but opposite in meaning, so an asymmetric negation mismatch skips the cache.</li>
+    <li><b>Near-miss topic guard.</b> Prevents "How do I cancel my membership?" from hitting "How do I cancel my order?", and separates delivery time from refund time.</li>
+    <li><b>Hinglish questions.</b> Customers mix Hindi and English (<code>"Mera order cancel kaise karu?"</code>), so once a Hinglish phrasing is cached, repeats hit fast.</li>
+    <li><b>Order questions skip the cache.</b> Queries with order IDs such as <code>ORD-98421</code> or unknown IDs like <code>ORD-99999</code> go to a live order lookup and are never stored in shared cache.</li>
+  </ul>
+
+  <h2>Explore the project</h2>
+  <ul class="plain">
+    <li><a href="#console">Live Console</a>: ask the bot and watch cache misses turn into instant hits.</li>
+    <li><a href="#architecture">Architecture</a>: the request lifecycle, step by step.</li>
+    <li><a href="#benchmarks">Benchmarks</a>: how the threshold affects hits, false hits, and latency.</li>
+    <li><a href="#inspector">Cache Inspector</a>: view what is currently saved in FAISS and delete or clear entries.</li>
+    <li><a href="#about">About</a>: purpose, technology, and implementation details.</li>
+  </ul>
+</section>
+
+<section id="v-console" hidden>
+  <h1>Live Console</h1>
+  <p class="muted small">Ask about payments, returns, cancellations, delivery, or demo order IDs (<code>ORD-98421</code>). The first ask calls the LLM and caches the answer; repeats hit FAISS.</p>
+  <div class="chat">
+    <div class="msgs" id="msgs" aria-live="polite">
+      <div class="m b">Hello, how can I help with your ZonMart order?</div>
+    </div>
+    <div class="chips" id="chips">
+      <button type="button" class="sample-chip" data-q="Which payment methods do you accept?">Which payment methods do you accept?</button>
+      <button type="button" class="sample-chip" data-q="What payment options are there?">What payment options are there?</button>
+      <button type="button" class="sample-chip" data-q="How do I cancel my order?">How do I cancel my order?</button>
+      <button type="button" class="sample-chip" data-q="How do I cancel my membership?">How do I cancel my membership?</button>
+      <button type="button" class="sample-chip" data-q="Can't I return this item?">Can't I return this item?</button>
+      <button type="button" class="sample-chip" data-q="Check refund for my order ORD-98421">Where is ORD-98421?</button>
+      <button type="button" class="sample-chip" data-q="Check status for order ORD-99999">Unknown ORD-99999</button>
+    </div>
+    <form class="in" id="ask-form" novalidate>
+      <input id="question-input" placeholder="Type your question" aria-label="Your question" maxlength="400" autocomplete="off">
+      <button class="act" id="ask-submit" type="submit">Send</button>
+    </form>
+  </div>
+  <p id="status" role="status"></p>
+  <details open>
+    <summary>Cache details</summary>
+    <dl>
+      <dt>Result</dt><dd id="i-res">none yet</dd>
+      <dt>Similarity</dt><dd id="i-sim">n/a</dd>
+      <dt>Latency</dt><dd id="i-lat">n/a</dd>
+      <dt>LLM tokens</dt><dd id="i-tok">n/a</dd>
+      <dt>Source</dt><dd id="i-src">n/a</dd>
+      <dt>Guard triggered</dt><dd id="i-grd">none</dd>
+      <dt>Saved answers</dt><dd id="i-n">{{ cache_entries }}</dd>
+    </dl>
+    <div class="control-grid">
+      <div>
+        <label for="threshold-select">Similarity threshold</label>
+        <select id="threshold-select">
+          <option value="0.75">0.75</option>
+          <option value="0.80">0.80</option>
+          <option value="0.85" selected>0.85 (recommended)</option>
+          <option value="0.90">0.90</option>
+          <option value="0.95">0.95</option>
+        </select>
+      </div>
+      <div>
+        <label for="preference-select">Response preference</label>
+        <select id="preference-select">
+          <option value="concise" selected>Concise &amp; Direct</option>
+          <option value="detailed">Detailed with Next Steps</option>
+          <option value="hinglish">Hinglish Friendly</option>
+        </select>
+      </div>
+    </div>
+  </details>
+</section>
+
+<section id="v-architecture" hidden>
+  <h1>Architecture</h1>
+  <p>Every question passes through the same pipeline in <code>src/bot.py</code>. The semantic cache and safety guards sit in front of the LLM and only call the model when no safe saved answer matches closely enough.</p>
+  <svg class="arch" viewBox="0 0 600 520" role="img" aria-label="Request lifecycle diagram">
+    <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" class="arrow"/></marker></defs>
+    <rect x="60" y="10" width="200" height="44"/><text x="160" y="36" text-anchor="middle">Customer question</text>
+    <rect x="60" y="80" width="200" height="44"/><text x="160" y="99" text-anchor="middle">Preprocess &amp; PII check</text><text x="160" y="115" text-anchor="middle" class="sub">order IDs, negation, topic cues</text>
+    <rect x="60" y="150" width="200" height="44"/><text x="160" y="176" text-anchor="middle">Embed the question</text>
+    <rect x="60" y="220" width="200" height="44"/><text x="160" y="239" text-anchor="middle">FAISS search</text><text x="160" y="255" text-anchor="middle" class="sub">nearest question, cosine score</text>
+    <polygon points="160,290 260,330 160,370 60,330"/><text x="160" y="327" text-anchor="middle">Score &ge; 0.85</text><text x="160" y="343" text-anchor="middle">&amp; guards OK?</text>
+    <rect x="60" y="396" width="200" height="44"/><text x="160" y="422" text-anchor="middle">Ask the LLM</text>
+    <rect x="60" y="466" width="200" height="44"/><text x="160" y="485" text-anchor="middle">Save question, vector,</text><text x="160" y="501" text-anchor="middle">answer (if non-PII)</text>
+    <rect x="340" y="305" width="220" height="50"/><text x="450" y="327" text-anchor="middle">Return saved answer</text><text x="450" y="343" text-anchor="middle" class="sub">0 LLM tokens (~10 ms)</text>
+    <rect x="340" y="80" width="220" height="44" class="dash"/><text x="450" y="99" text-anchor="middle">Order / PII question</text><text x="450" y="115" text-anchor="middle" class="sub">live lookup, never cached</text>
+    <rect x="340" y="466" width="220" height="44"/><text x="450" y="493" text-anchor="middle">Reply to customer</text>
+    <line x1="160" y1="54" x2="160" y2="80" marker-end="url(#ar)"/>
+    <line x1="160" y1="124" x2="160" y2="150" marker-end="url(#ar)"/>
+    <line x1="160" y1="194" x2="160" y2="220" marker-end="url(#ar)"/>
+    <line x1="160" y1="264" x2="160" y2="290" marker-end="url(#ar)"/>
+    <line x1="260" y1="330" x2="340" y2="330" marker-end="url(#ar)"/><text x="300" y="322" text-anchor="middle" class="sub">yes</text>
+    <line x1="160" y1="370" x2="160" y2="396" marker-end="url(#ar)"/><text x="172" y="388" class="sub">no</text>
+    <line x1="160" y1="440" x2="160" y2="466" marker-end="url(#ar)"/>
+    <line x1="260" y1="488" x2="340" y2="488" marker-end="url(#ar)"/>
+    <line x1="450" y1="355" x2="450" y2="466" marker-end="url(#ar)"/>
+    <line x1="260" y1="102" x2="340" y2="102" class="dash" marker-end="url(#ar)"/>
+    <path d="M560 102 L585 102 L585 488 L560 488" marker-end="url(#ar)" class="dash"/>
+  </svg>
+  <h2>Request lifecycle</h2>
+  <ul class="plain">
+    <li><b>Preprocess &amp; PII check.</b> Clean control characters, detect order IDs (<code>ORD-98421</code>), emails, and phones. User-specific queries skip shared cache read and write.</li>
+    <li><b>Embed and search.</b> Encode into a 384-d unit vector and search FAISS <code>IndexFlatIP</code> for the nearest cached question.</li>
+    <li><b>Decide.</b> A cache hit requires cosine similarity &ge; threshold, valid 7-day TTL, matching negation polarity, and no near-miss topic conflict.</li>
+    <li><b>Miss &amp; Store.</b> Grounded policy context (from <code>kb_policies.json</code> and <code>faqs.json</code>) is passed to the LLM (Google Gemini or local fallback), and safe answers are stored in FAISS.</li>
+  </ul>
+</section>
+
+<section id="v-benchmarks" hidden>
+  <h1>Benchmarks</h1>
+  <p>Measured offline on 100 labelled test questions (60 English &amp; Hinglish paraphrases + 40 negative/negation/PII queries) seeded with 30 FAQs. At <code>0.85</code>, the cache answered 46 questions with 0 false hits, saving 46.0% of LLM calls.</p>
+  <h2>Cache hits (out of 100)</h2>
+  <div id="b-hits">
+    {% for r in sweep_rows %}
+    <div class="bar {{ 'pick' if r.threshold == 0.85 else '' }}">
+      <span>{{ "%.2f"|format(r.threshold) }}</span>
+      <i data-w="{{ r.hits }}"></i>
+      <span>{{ r.hits }}</span>
+    </div>
+    {% endfor %}
+  </div>
+  <h2>Average latency</h2>
+  <div id="b-lat">
+    {% for r in sweep_rows %}
+    <div class="bar {{ 'pick' if r.threshold == 0.85 else '' }}">
+      <span>{{ "%.2f"|format(r.threshold) }}</span>
+      <i data-w="{{ (r.avg_latency_ms / 5300 * 100)|round(1) }}"></i>
+      <span>{{ r.avg_latency_ms }} ms</span>
+    </div>
+    {% endfor %}
+  </div>
+  <p class="small muted">Uncached baseline LLM average latency: 6724.9 ms; cache-hit average latency: 10.39 ms.</p>
+
+  <h2>All threshold results</h2>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Threshold</th><th>Hits</th><th>False hits (with guard)</th><th>False hits (no guard)</th><th>Avg latency</th></tr></thead>
+      <tbody>
+        {% for g, u in pairs %}
+        <tr class="{{ 'pick' if g.threshold == 0.85 else '' }}">
+          <td>{{ "%.2f"|format(g.threshold) }}{{ " (used)" if g.threshold == 0.85 else "" }}</td>
+          <td>{{ g.hits }}/100</td>
+          <td>{{ g.false_hits }}</td>
+          <td>{{ u.false_hits }}</td>
+          <td>{{ g.avg_latency_ms }} ms</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="v-inspector" hidden>
+  <h1>Cache Inspector</h1>
+  <p>Everything stored in the live FAISS semantic cache during this session. Delete an entry or clear the cache to watch the next ask fall back to the LLM.</p>
+  <p><span id="n-ent">{{ cache_entries }}</span> saved entries. <button type="button" class="act" id="clr">Clear all</button></p>
+  <div id="ents"></div>
+</section>
+
+<section id="v-about" hidden>
+  <h1>About</h1>
+  <h2>Purpose</h2>
+  <p>Support bots receive the same questions again and again in slightly different words. Calling an LLM for every repeat is slow and expensive. This project measures whether matching by vector meaning can safely reuse prior answers, and what guardrails are required so opposite or private questions never hit the wrong answer.</p>
+  <h2>Technology</h2>
+  <ul class="plain">
+    <li>Embedding model: <code>sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2</code> (384-d L2-normalized vectors).</li>
+    <li>Vector store: FAISS <code>IndexFlatIP</code> with safe UTF-8 JSON metadata persistence (no <code>pickle</code>).</li>
+    <li>LLM backend: Google Gemini (<code>gemini-2.5-flash</code>) with local Ollama and KB-grounded fallback support.</li>
+    <li>Web backend: Hardened FastAPI with PBKDF2 authentication, signed HTTP-only cookies, sliding-window rate limits, and CSP headers.</li>
+  </ul>
+  <h2>Implementation</h2>
+  <ul class="plain">
+    <li>Threshold <code>0.85</code> chosen from a sweep of <code>0.75</code> to <code>0.95</code> on 100 labelled queries.</li>
+    <li>Asymmetric negation guard prevented 5 out of 5 false hits at <code>0.85</code> (e.g. <code>"Refund nahi milega after return pickup?"</code> at cosine <code>0.8728</code>).</li>
+    <li>Near-miss topic guard and order-ID PII bypass protect correctness and customer privacy.</li>
+  </ul>
+  <p class="small muted">ZonMart is fictional and all policies and orders are synthetic. Source code: <a href="https://github.com/SachinSingh201/RAGPROJECTS" rel="noopener" target="_blank">GitHub</a>.</p>
+</section>
+
+<section id="v-404" hidden>
+  <h1>Page not found</h1>
+  <p>That view does not exist on this demo. Go back to <a href="#home">Home</a> or open the <a href="#console">Live Console</a>.</p>
+</section>
+{% endblock %}
